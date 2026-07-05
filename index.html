@@ -1,0 +1,52 @@
+DOCTYPE html>
+<html>
+<head>
+  <title>Washington Capitals Global Fan Map</title>
+  <!-- Load the Globe.gl library -->
+  <script src="//unpkg.com/globe.gl"></script>
+  <style>
+    body { margin: 0; background: #000; color: white; font-family: sans-serif; }
+    #globeViz { width: 100vw; height: 100vh; }
+    .controls { position: absolute; top: 10px; left: 10px; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <h1>Caps Fan Globe</h1>
+    <p>Click a country or state to show your support!</p>
+  </div>
+  <div id="globeViz"></div>
+
+  <script>
+    // Initialize the globe in the 'globeViz' div
+    const world = Globe()
+      (document.getElementById('globeViz'))
+      // Using a standard satellite image for the globe surface
+      .globeImageUrl('//unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+      .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
+      .backgroundImageUrl('//unpkg.com/three-globe/example/img/night-stars.png')
+      
+      // Load GeoJSON data for country/state boundaries
+      // This uses a public dataset for world countries
+      .polygonsData('https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson')
+      
+      // Styling the fan map with Capitals colors: Red and Blue
+      .polygonCapColor(() => 'rgba(200, 16, 46, 0.6)') // Capitals Red
+      .polygonSideColor(() => 'rgba(0, 48, 135, 0.4)') // Capitals Blue
+      .polygonStrokeColor(() => '#fff')
+      .polygonLabel(({ properties: d }) => `
+        <b>${d.NAME}</b> <br />
+        <i>Caps Fan Base: Active</i>
+      `)
+      
+      // Interaction: What happens when a fan clicks their location
+      .onPolygonClick(({ properties: d }) => {
+        alert(`Go Caps! You've marked ${d.NAME} as a Washington Capitals fan zone!`);
+      });
+
+    // Auto-rotate the globe for a cool effect
+    world.controls().autoRotate = true;
+    world.controls().autoRotateSpeed = 0.5;
+  </script>
+</body>
+</html>
